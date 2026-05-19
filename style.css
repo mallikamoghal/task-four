@@ -1,0 +1,862 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+img{
+  display:block;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+
+  background:
+  radial-gradient(circle at top left,#1c2137 0%,#070b16 65%);
+
+  min-height:100vh;
+
+  padding:18px;
+
+  overflow:hidden;
+}
+main,
+section,
+div{
+  min-width:0;
+}
+
+/* =========================
+   MAIN GRID
+========================= */
+
+.dashboard{
+  width:100%;
+  height:calc(100vh - 36px);
+
+  display:grid;
+
+  grid-template-columns:
+  minmax(260px,23%)
+  minmax(320px,29%)
+  minmax(320px,29%)
+  minmax(240px,19%);
+
+  grid-template-rows:
+  30%
+  38%
+  32%;
+
+  gap:16px;
+}
+
+/* =========================
+   GLOBAL CARD
+========================= */
+
+.card{
+  position:relative;
+
+  overflow:hidden;
+
+  border-radius:28px;
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,0.24);
+}
+
+/* =========================
+   MODEL CARD
+========================= */
+
+.model-card{
+  grid-column:1/2;
+  grid-row:1/3;
+
+  background:#111;
+}
+
+.model-card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.model-overlay{
+  position:absolute;
+  inset:0;
+
+  background:
+  linear-gradient(
+    to top,
+    rgba(0,0,0,0.65),
+    transparent 45%
+  );
+}
+
+.logo-circle{
+  position:absolute;
+  top:18px;
+  left:18px;
+
+  width:58px;
+  height:58px;
+
+  border-radius:50%;
+
+  background:#000;
+
+  z-index:5;
+
+  display:grid;
+  place-items:center;
+}
+
+.mini-f{
+  width:22px;
+  height:22px;
+
+  border:4px solid #fff;
+
+  transform:rotate(45deg);
+}
+
+.stats-row{
+  position:absolute;
+
+  left:16px;
+  right:16px;
+  bottom:16px;
+
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+
+  gap:10px;
+
+  z-index:10;
+}
+
+.stat-pill{
+  background:rgba(20,20,20,0.88);
+
+  backdrop-filter:blur(6px);
+
+  border-radius:18px;
+
+  padding:10px;
+
+  display:grid;
+  grid-template-columns:36px 1fr;
+
+  align-items:center;
+
+  gap:8px;
+}
+
+.icon{
+  width:36px;
+  height:36px;
+
+  border-radius:50%;
+
+  background:#ffe000;
+
+  display:grid;
+  place-items:center;
+
+  font-size:14px;
+}
+
+.stat-text h4{
+  color:#fff;
+
+  font-size:15px;
+  font-weight:800;
+}
+
+.stat-text span{
+  color:#fff;
+
+  font-size:10px;
+  font-weight:600;
+}
+
+/* =========================
+   APP CARD
+========================= */
+
+.app-card{
+  grid-column:2/3;
+  grid-row:1/2;
+
+  background:#ffe000;
+
+  padding:26px;
+}
+
+.lines{
+  display:grid;
+  grid-template-columns:repeat(5,5px);
+
+  gap:6px;
+}
+
+.lines span{
+  width:5px;
+
+  background:#000;
+
+  border-radius:20px;
+}
+
+.lines span:nth-child(1){height:20px;}
+.lines span:nth-child(2){height:28px;}
+.lines span:nth-child(3){height:36px;}
+.lines span:nth-child(4){height:44px;}
+.lines span:nth-child(5){height:52px;}
+
+.f-watermark{
+  position:absolute;
+
+  right:20px;
+  top:0;
+
+  font-size:240px;
+  font-weight:900;
+
+  opacity:0.08;
+}
+
+.app-card h2{
+  margin-top:36px;
+
+  max-width:260px;
+
+  font-size:1.1rem;
+  line-height:1.15;
+
+  font-weight:900;
+}
+
+.store-buttons{
+  position:absolute;
+
+  left:22px;
+  right:22px;
+  bottom:22px;
+
+  display:grid;
+  grid-template-columns:1fr 1fr;
+
+  gap:10px;
+}
+
+.store-btn{
+  padding:10px;
+
+  gap:8px;
+}
+
+.store-btn h5{
+  font-size:13px;
+}
+.store-btn{
+  background:#000;
+  color:#fff;
+
+  border-radius:14px;
+
+  padding:10px 14px;
+
+  display:grid;
+  grid-template-columns:26px 1fr;
+
+  align-items:center;
+
+  gap:10px;
+}
+
+.store-btn i{
+  font-size:22px;
+}
+
+.store-btn small{
+  font-size:9px;
+}
+
+.store-btn h5{
+  font-size:15px;
+  font-weight:600;
+}
+
+/* =========================
+   FONT CARD
+========================= */
+
+.font-card{
+  grid-column:3/4;
+  grid-row:1/2;
+
+  background:#f8f8f8;
+
+  padding:24px;
+}
+
+.mini-heading{
+  font-size:14px;
+  font-weight:500;
+}
+
+.font-card h2{
+  margin-top:12px;
+
+  font-size:2.5rem;
+  line-height:0.95;
+
+  font-weight:900;
+}
+
+.body-space{
+  margin-top:34px;
+}
+
+.font-card h3{
+  margin-top:14px;
+
+  font-size:2rem;
+  font-weight:300;
+}
+
+.progress-line{
+  position:absolute;
+
+  left:24px;
+  right:24px;
+  bottom:22px;
+
+  height:14px;
+
+  border-radius:30px;
+
+  overflow:hidden;
+
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr 1fr;
+}
+
+.progress-line span{
+  height:100%;
+}
+
+.pink{
+  background:#dbb0a8;
+}
+
+.yellow{
+  background:#ffe000;
+}
+
+.white{
+  background:#fff;
+}
+
+.black{
+  background:#000;
+}
+
+/* =========================
+   MOTIVATION CARD
+========================= */
+
+.motivation-card{
+  grid-column:4/5;
+  grid-row:1/3;
+
+  background:#f8f8f8;
+
+  padding:26px;
+}
+
+.top-label{
+  display:grid;
+  grid-template-columns:auto 1fr;
+
+  gap:10px;
+  align-items:center;
+}
+
+.small-bars{
+  display:grid;
+  grid-template-columns:12px 12px;
+
+  gap:4px;
+}
+
+.black-bar{
+  width:12px;
+  height:20px;
+
+  background:#000;
+}
+
+.yellow-bar{
+  width:12px;
+  height:20px;
+
+  background:#ffe000;
+}
+
+.top-label p{
+  font-size:13px;
+  font-weight:700;
+}
+
+.motivation-card h1{
+  margin-top:38px;
+
+  font-size:3.9rem;
+  line-height:0.93;
+
+  font-weight:900;
+
+  letter-spacing:-3px;
+
+  max-width:100%;
+}
+
+.address-box{
+  position:absolute;
+
+  left:20px;
+  right:20px;
+  bottom:20px;
+
+  background:#f2cdc5;
+
+  border-radius:22px;
+
+  padding:24px;
+}
+
+.location-row{
+  display:grid;
+  grid-template-columns:54px 1fr;
+
+  align-items:center;
+
+  gap:14px;
+}
+
+.location-icon{
+  width:54px;
+  height:54px;
+
+  border-radius:50%;
+
+  background:#000;
+  color:#ffe000;
+
+  display:grid;
+  place-items:center;
+}
+
+.location-row p{
+  font-size:16px;
+  font-weight:600;
+
+  line-height:1.2;
+}
+
+.address-box span{
+  display:block;
+
+  margin-top:38px;
+
+  font-size:18px;
+  font-weight:500;
+}
+
+/* =========================
+   FLEXFIT CARD
+========================= */
+
+.flexfit-card{
+  grid-column:2/4;
+  grid-row:2/3;
+
+  background:#f5f1e6;
+
+  display:grid;
+  place-items:center;
+}
+
+.big-watermark{
+  position:absolute;
+
+  right:0;
+  bottom:-90px;
+
+  font-size:28rem;
+  font-weight:900;
+
+  opacity:0.03;
+}
+.brand-wrap{
+  position:relative;
+
+  z-index:5;
+
+  display:grid;
+  grid-template-columns:70px auto;
+
+  align-items:center;
+
+  gap:14px;
+}
+
+.brand-icon{
+  font-size:72px;
+  font-weight:900;
+
+  transform:skew(-12deg);
+}
+
+.brand-wrap h1{
+  font-size:5rem;
+
+  font-weight:900;
+
+  letter-spacing:-4px;
+}
+.brand-icon{
+  font-size:90px;
+  font-weight:900;
+
+  transform:skew(-12deg);
+}
+
+.brand-wrap h1{
+  font-size:6rem;
+
+  font-weight:900;
+
+  letter-spacing:-4px;
+}
+
+/* =========================
+   LEFT WHITE CARD
+========================= */
+
+.text-card{
+  grid-column:1/2;
+  grid-row:3/4;
+  
+  background-image: url("./images/a4.jpg");
+  background-size: cover;
+
+
+  padding:24px;
+}
+
+.text-card h2{
+  font-size:24px;
+  line-height:1.08;
+  font-weight:900;
+}
+
+.luxury-badge{
+  position:absolute;
+
+  left:24px;
+  bottom:24px;
+
+  display:grid;
+  grid-template-columns:50px 1fr;
+
+  align-items:center;
+
+  gap:12px;
+}
+
+.badge-circle{
+  width:50px;
+  height:50px;
+
+  border-radius:50%;
+
+  background:#000;
+  color:#ffe000;
+
+  display:grid;
+  place-items:center;
+
+  font-size:26px;
+  font-weight:900;
+}
+
+.luxury-badge p{
+  font-size:14px;
+  line-height:1.2;
+
+  font-weight:600;
+}
+
+/* =========================
+   TRAINERS CARD
+========================= */
+
+.trainers-card{
+  grid-column:2/3;
+  grid-row:3/4;
+
+  background:#efc3bc;
+
+  padding:26px;
+}
+
+.trainers-card h2{
+  max-width:340px;
+
+  font-size:24px;
+  line-height:1.1;
+
+  font-weight:900;
+}
+
+.trainers-bottom{
+  position:absolute;
+
+  left:26px;
+  right:26px;
+  bottom:24px;
+  
+  display:grid;
+  grid-template-columns:1fr auto;
+
+  align-items:end;
+}
+
+.trainers-bottom h1{
+  font-size:4.7rem;
+  line-height:1;
+
+  font-weight:900;
+}
+
+.trainers-bottom span{
+  font-size:16px;
+  font-weight:500;
+}
+
+.avatars{
+  display:grid;
+  grid-template-columns:repeat(3,54px);
+}
+
+.avatars img{
+  width:54px;
+  height:54px;
+
+  border-radius:50%;
+
+  object-fit:cover;
+
+  border:3px solid #efc3bc;
+
+  margin-left:-10px;
+}
+
+/* =========================
+   FEMALE CARD
+========================= */
+
+.female-card{
+  grid-column:3/4;
+  grid-row:3/4;
+
+  background-image:url("./images/images.png");
+  background-size: contain;
+}
+
+.female-watermark{
+  position:absolute;
+
+  right:-10px;
+  top:-20px;
+
+  font-size:280px;
+  font-weight:900;
+
+  color:#ffe000;
+}
+
+.female-card img{
+  position:absolute;
+
+  bottom:0;
+  left:50%;
+
+  transform:translateX(-50%);
+
+  width:88%;
+  height:100%;
+
+  object-fit:contain;
+}
+
+/* =========================
+   PHONE CARD
+========================= */
+
+.phone-card{
+  grid-column:4/5;
+  grid-row:3/4;
+
+  background:#efc1ba;
+
+  padding:18px;
+}
+
+.phone-header{
+  display:grid;
+  grid-template-columns:1fr auto;
+
+  align-items:center;
+}
+
+.profile-row{
+  display:grid;
+  grid-template-columns:32px auto;
+
+  align-items:center;
+
+  gap:10px;
+}
+
+.mini-logo{
+  width:32px;
+  height:32px;
+
+  border-radius:50%;
+
+  background:#000;
+  color:#ffe000;
+
+  display:grid;
+  place-items:center;
+
+  font-size:15px;
+  font-weight:900;
+}
+
+.profile-row p{
+  font-size:18px;
+  font-weight:700;
+}
+
+.phone-header span{
+  font-size:18px;
+}
+
+.phone-frame{
+  position:absolute;
+
+  left:50%;
+  transform:translateX(-50%);
+
+  bottom:-4px;
+
+  width:84%;
+  height:78%;
+
+  border-radius:36px;
+
+  overflow:hidden;
+
+  background:#111;
+
+  border:5px solid #2a2a2a;
+}
+
+.notch{
+  position:absolute;
+
+  top:0;
+  left:50%;
+
+  transform:translateX(-50%);
+
+  width:110px;
+  height:24px;
+
+  background:#000;
+
+  border-bottom-left-radius:18px;
+  border-bottom-right-radius:18px;
+
+  z-index:10;
+}
+
+.phone-frame img{
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+}
+
+.phone-content{
+  position:absolute;
+  inset:0;
+
+  padding:24px;
+
+  background:
+  linear-gradient(
+    to top,
+    rgba(0,0,0,0.82),
+    transparent 52%
+  );
+
+  display:grid;
+  grid-template-columns:1fr auto;
+
+  align-items:end;
+}
+.phone-content h2{
+  color:#fff;
+
+  font-size:1.7rem;
+  line-height:0.95;
+
+  font-weight:900;
+}
+
+.phone-content button{
+  margin-top:18px;
+
+  border:none;
+
+  background:#ffe000;
+
+  border-radius:40px;
+
+  padding:12px 24px;
+
+  font-size:15px;
+  font-weight:800;
+}
+
+.circle-arrow{
+  color:#fff;
+
+  font-size:58px;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+p,
+span{
+  overflow-wrap:break-word;
+}.female-card
